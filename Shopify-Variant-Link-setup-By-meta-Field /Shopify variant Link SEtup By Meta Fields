@@ -1,0 +1,31 @@
+      {%- for value in option.values -%}
+
+                  {%- assign matched_variant = product.variants | where: 'option1', value | first -%}
+                  {%- capture input_id -%}{{ product.id }}-{{ block.id }}-{{ option.name | escape_once }}-{{ value | escape_once }}{%- endcapture -%}
+                  {%- if is_swatch_option -%}
+
+                  {% if forloop.index == 1 %}
+                   <radio-swatch class="swatch__button{% if settings.swatches_squares %} swatch__button--square{% endif %}" style=" --swatch:{{ matched_variant.metafields.custom.variant_color.value }};">
+                      <input type="radio"
+                          data-swatch-input
+                          name="options[{{ option.name | escape_once }}]"
+                          value="{{ value | escape_once }}"
+                          id="{{ input_id }}"
+                          aria-label="{{ option.name | escape_once }}"
+                          form="{{ uniq_id }}"
+                          {% if value == current_value -%}checked{%- endif %}>
+                      <label for="{{ input_id }}" data-swatch="{{ value | escape_once }}" data-swapper-hover="{{ value | escape_once }}">
+                        <span class="visually-hidden">{{ value | escape_once }}</span>
+                      </label>
+                    </radio-swatch>
+              
+                  {% else %}
+              
+                   <a class="swatch__button" href="{{ matched_variant.metafields.custom.variant_link.value.url }}" style=" --swatch:{{ matched_variant.metafields.custom.variant_color.value }};">
+                   <label for="{{ input_id }}" data-swapper-hover="{{ value | escape_once }}">
+                        <span class="visually-hidden">{{ value | escape_once }}</span>
+                      </label>
+                  </a>
+                {%  endif %}
+
+  {%  endfor %}
